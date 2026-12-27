@@ -125,11 +125,179 @@
             <h2>Il lavoro in corso</h2>
           </div>
           <p class="section-intro reveal">
-            Non ho un catalogo di progetti conclusi. Ho tre cantieri aperti che
-            vanno tutti nella stessa direzione, e che porto avanti nei ritagli
-            di tempo tra il lavoro e la famiglia. È il percorso che conta, più
-            dell'arrivo.
+            Tra il lavoro, la famiglia e il ritorno sui banchi di scuola, porto
+            avanti alcuni progetti personali. Ognuno nasce da una curiosità
+            diversa, ma tutti hanno qualcosa in comune. Sono il mio modo di
+            imparare costruendo, un problema alla volta.
           </p>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row">
+                <b>Stato</b>
+                <span class="status active">
+                  <span class="blk"></span>In sviluppo
+                </span>
+              </span>
+
+              <span class="row">
+                <b>Linguaggi e strumenti</b>
+                C17 freestanding, Assembly x86 (NASM), GCC, GRUB, QEMU
+              </span>
+
+              <span class="row">
+                <b>A che punto sono</b>
+                Il kernel si avvia in QEMU, gestisce le eccezioni della CPU e
+                gli interrupt del timer e della tastiera PS/2. Posso scrivere
+                sullo schermo, correggere il testo e andare a capo.
+              </span>
+            </div>
+
+            <div class="project-content">
+              <h3>Construction-OS</h3>
+
+              <p class="sub">Sistema operativo x86 a 32 bit, scritto da zero</p>
+
+              <h4>Perché un sistema operativo</h4>
+
+              <p>
+                Costruirne uno da zero è il modo più diretto che ho trovato per
+                capire cosa succede sotto il codice che scrivo di solito. Come
+                si comunica con l'hardware? Come si gestisce la memoria? Come si
+                disegna un'interfaccia quando non c'è nessuna libreria a farlo
+                per te?
+              </p>
+
+              <p>
+                Non punto a sostituire niente. Punto ad arrivare in fondo un
+                sottosistema alla volta, scrivendo di ogni pezzo la versione più
+                piccola che funziona prima di estenderla.
+              </p>
+
+              <h4>Dalla pressione di un tasto a un carattere</h4>
+
+              <p>
+                La prima volta che ho scritto del progetto qui, il kernel sapeva
+                già mandare messaggi allo schermo e alla porta seriale.
+              </p>
+
+              <p class="project-highlight">
+                <em>Adesso posso scrivere anch'io.</em>
+              </p>
+
+              <p>
+                Per capire quanto lavoro ci sia dietro una singola lettera,
+                basta il tasto <kbd>è</kbd> della tastiera italiana.
+              </p>
+
+              <ul class="key-examples">
+                <li>
+                  <span><kbd>è</kbd></span>
+                  <span class="key-arrow" aria-hidden="true">→</span>
+                  <code>è</code>
+                </li>
+
+                <li>
+                  <span><kbd>Shift</kbd> + <kbd>è</kbd></span>
+                  <span class="key-arrow" aria-hidden="true">→</span>
+                  <code>é</code>
+                </li>
+
+                <li>
+                  <span><kbd>AltGr</kbd> + <kbd>è</kbd></span>
+                  <span class="key-arrow" aria-hidden="true">→</span>
+                  <code>[</code>
+                </li>
+
+                <li>
+                  <span>
+                    <kbd>Shift</kbd> + <kbd>AltGr</kbd> + <kbd>è</kbd>
+                  </span>
+                  <span class="key-arrow" aria-hidden="true">→</span>
+                  <code>{</code>
+                </li>
+              </ul>
+
+              <p>
+                Il tasto è sempre lo stesso. È il kernel che deve ricordare
+                quali altri tasti sto tenendo premuti e decidere che cosa
+                mostrare.
+              </p>
+
+              <figure class="project-screenshot">
+                <a
+                  href="images/construction-os-keyboard.png"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src="images/construction-os-keyboard.png"
+                    alt="Construction-OS in esecuzione su QEMU durante
+               una prova di digitazione con la tastiera italiana"
+                    loading="lazy"
+                  />
+                </a>
+
+                <figcaption>
+                  Construction-OS in esecuzione su QEMU. Prime prove di input da
+                  tastiera con layout italiano.
+                </figcaption>
+              </figure>
+
+              <p>
+                Ho separato il lavoro in tre passaggi. Quando arriva un
+                interrupt dalla tastiera, il gestore mette il byte ricevuto in
+                coda. Il ciclo principale ricostruisce quale tasto ho premuto o
+                rilasciato. Solo a quel punto il codice che conosce la
+                disposizione italiana dei tasti può scegliere il carattere da
+                scrivere a schermo.
+              </p>
+
+              <p>
+                A ogni modifica inviata su GitHub, un test automatico avvia il
+                kernel in QEMU e controlla dalla porta seriale che il timer
+                continui a funzionare dopo l'avvio. La tastiera la provo ancora
+                a mano.
+              </p>
+
+              <h4>I prossimi passi</h4>
+
+              <p>
+                Il prossimo capitolo che ho in programma è la gestione della
+                memoria fisica e virtuale. Più avanti vorrei arrivare a una
+                shell, a un piccolo filesystem e, se il percorso regge, a
+                un'interfaccia a finestre nello stile dei computer con cui sono
+                cresciuto.
+              </p>
+
+              <p>
+                L'ispirazione diretta è III-Millennium OS di Alberto Sanfelice,
+                un sistema x86 a 32 bit scritto interamente in C e Assembly,
+                senza dipendenze esterne. Studiarlo è impegnativo — è il lavoro
+                di chi sa già dove sta andando — ma è esattamente il tipo di
+                riferimento che serve per capire come si risolvono certi
+                problemi.
+              </p>
+
+              <div class="links">
+                <a
+                  class="link"
+                  href="https://github.com/AndrewCult/construction-os"
+                  target="_blank"
+                  rel="noopener"
+                  >La repository del mio progetto ↗</a
+                >
+
+                <a
+                  class="link"
+                  href="https://github.com/511break-AS/Ante-Millennium-OS"
+                  target="_blank"
+                  rel="noopener"
+                  >Millennium OS di Sanfelice ↗</a
+                >
+              </div>
+            </div>
+          </article>
 
           <article class="project reveal">
             <div class="meta">
@@ -173,99 +341,6 @@
               </p>
               <div class="links">
                 <span class="link muted">Repository privata per ora</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal">
-            <div class="meta">
-              <span class="row"
-                ><b>Stato</b
-                ><span class="status active"
-                  ><span class="blk"></span>In sviluppo</span
-                ></span
-              >
-              <span class="row"
-                ><b>Linguaggio</b>C17 freestanding, Assembly x86 (NASM), GCC,
-                GRUB, QEMU</span
-              >
-              <span class="row"
-                ><b>A che punto sono</b>Il kernel si avvia in QEMU, gestisce le
-                eccezioni della CPU e gli interrupt del timer e della tastiera
-                PS/2. Posso scrivere sullo schermo, correggere il testo e andare
-                a capo.</span
-              >
-            </div>
-            <div>
-              <h3>Construction-OS</h3>
-              <p class="sub">Sistema operativo x86 a 32 bit, scritto da zero</p>
-              <p>
-                Costruirne uno da zero è il modo più diretto che ho trovato per
-                capire cosa succede sotto il codice che scrivo di solito: come
-                si comunica con l'hardware, come si gestisce la memoria, come si
-                disegna un'interfaccia quando non c'è nessuna libreria a farlo
-                per te. Non punto a sostituire niente. Punto ad arrivare in
-                fondo un sottosistema alla volta, scrivendo di ogni pezzo la
-                versione più piccola che funziona prima di estenderla.
-              </p>
-              <p>
-                La prima volta che ho scritto del progetto qui, il kernel sapeva
-                già mandare messaggi allo schermo e alla porta seriale. Adesso
-                posso scrivere anch'io.
-              </p>
-              <p>
-                Per capire quanto lavoro ci sia dietro una singola lettera,
-                basta il tasto «è» della tastiera italiana. Se lo premo da solo
-                ottengo è. Con Shift diventa é, con AltGr ottengo una parentesi
-                quadra e con entrambi una graffa. Il tasto è sempre lo stesso. È
-                il kernel che deve ricordare quali altri tasti sto tenendo
-                premuti e decidere che cosa mostrare.
-              </p>
-              <p>
-                Ho separato il lavoro in tre passaggi. Quando arriva un
-                interrupt dalla tastiera, il gestore mette il byte ricevuto in
-                coda. Il ciclo principale ricostruisce quale tasto ho premuto o
-                rilasciato. Solo a quel punto il codice che conosce la
-                disposizione italiana dei tasti può scegliere il carattere da
-                scrivere a schermo.
-              </p>
-              <p>
-                A ogni modifica inviata su GitHub, un test automatico avvia il
-                kernel in QEMU e controlla dalla porta seriale che il timer
-                continui a funzionare dopo l'avvio. La tastiera la provo ancora
-                a mano.
-              </p>
-
-              <p>
-                Il prossimo capitolo che ho in programma è la gestione della
-                memoria fisica e virtuale. Più avanti vorrei arrivare a una
-                shell, a un piccolo filesystem e, se il percorso regge, a
-                un'interfaccia a finestre nello stile dei computer con cui sono
-                cresciuto.
-              </p>
-              <p>
-                L'ispirazione diretta è III-Millennium OS di Alberto Sanfelice,
-                un sistema x86 a 32 bit scritto interamente in C e Assembly,
-                senza dipendenze esterne. Studiarlo è impegnativo — è il lavoro
-                di chi sa già dove sta andando — ma è esattamente il tipo di
-                riferimento che serve per capire come si risolvono certi
-                problemi.
-              </p>
-              <div class="links">
-                <a
-                  class="link"
-                  href="https://github.com/AndrewCult/construction-os"
-                  target="_blank"
-                  rel="noopener"
-                  >La repository del mio progetto ↗</a
-                >
-                <a
-                  class="link"
-                  href="https://github.com/511break-AS/Ante-Millennium-OS"
-                  target="_blank"
-                  rel="noopener"
-                  >Millennium OS di Sanfelice ↗</a
-                >
               </div>
             </div>
           </article>
