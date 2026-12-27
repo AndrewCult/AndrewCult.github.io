@@ -1,315 +1,697 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Andrea Cultraro — Imparare a costruire</title>
-<meta name="description" content="Andrea Cultraro: sviluppo da autodidatta, dal web verso l'hardware. Progetti in C, sistemi, e il percorso per arrivarci.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Manrope:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-
-<aside class="spine">
-  <a class="brand" href="#top" aria-label="Andrea Cultraro — torna all'inizio">
-    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
-      <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M45 55 V45 h5 a1.8 1.8 0 0 0 1.5-2.8 L47 33.5 C48 21.5 39.5 11 27.5 11 16.5 11 9 19.5 9 30 c0 5.5 2 9 4.5 11.5 V55"/>
-      </g>
-      <g fill="currentColor">
-        <g transform="translate(26,30)">
-          <rect x="-2.1" y="-12.2" width="4.2" height="4.6" rx="1"/>
-          <rect x="-2.1" y="7.6" width="4.2" height="4.6" rx="1"/>
-          <rect x="-12.2" y="-2.1" width="4.6" height="4.2" rx="1"/>
-          <rect x="7.6" y="-2.1" width="4.6" height="4.2" rx="1"/>
-          <g transform="rotate(45)">
-            <rect x="-2.1" y="-12.2" width="4.2" height="4.6" rx="1"/>
-            <rect x="-2.1" y="7.6" width="4.2" height="4.6" rx="1"/>
-            <rect x="-12.2" y="-2.1" width="4.6" height="4.2" rx="1"/>
-            <rect x="7.6" y="-2.1" width="4.6" height="4.2" rx="1"/>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andrea Cultraro — Imparare a costruire</title>
+    <meta
+      name="description"
+      content="Andrea Cultraro: sviluppo da autodidatta, dal web verso l'hardware. Progetti in C, sistemi, e il percorso per arrivarci."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Manrope:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <aside class="spine">
+      <a
+        class="brand"
+        href="#top"
+        aria-label="Andrea Cultraro — torna all'inizio"
+      >
+        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+          <g
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          >
+            <path
+              d="M45 55 V45 h5 a1.8 1.8 0 0 0 1.5-2.8 L47 33.5 C48 21.5 39.5 11 27.5 11 16.5 11 9 19.5 9 30 c0 5.5 2 9 4.5 11.5 V55"
+            />
           </g>
-          <circle r="8.4" fill="none" stroke="currentColor" stroke-width="3.4"/>
-          <circle r="2.6" fill="var(--bg)"/>
-        </g>
-        <g transform="translate(40,18.5)">
-          <rect x="-1.5" y="-7.6" width="3" height="3.2" rx=".8"/>
-          <rect x="-1.5" y="4.4" width="3" height="3.2" rx=".8"/>
-          <rect x="-7.6" y="-1.5" width="3.2" height="3" rx=".8"/>
-          <rect x="4.4" y="-1.5" width="3.2" height="3" rx=".8"/>
-          <g transform="rotate(45)">
-            <rect x="-1.5" y="-7.6" width="3" height="3.2" rx=".8"/>
-            <rect x="-1.5" y="4.4" width="3" height="3.2" rx=".8"/>
-            <rect x="-7.6" y="-1.5" width="3.2" height="3" rx=".8"/>
-            <rect x="4.4" y="-1.5" width="3.2" height="3" rx=".8"/>
-          </g>
-          <circle r="5" fill="none" stroke="currentColor" stroke-width="3"/>
-          <circle r="1.5" fill="var(--bg)"/>
-        </g>
-      </g>
-    </svg>
-    <span class="wordmark">Andrea Cultraro</span>
-  </a>
-  <nav aria-label="Navigazione principale">
-    <a href="#in-corso">In corso</a>
-    <a href="#realizzati">Realizzati</a>
-    <a href="#chi-sono">Chi sono</a>
-    <a href="#contatti">Contatti</a>
-  </nav>
-  <span class="place">2026</span>
-</aside>
-
-<main id="top">
-
-  <!-- ============ HERO ============ -->
-  <header class="hero">
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Sviluppo · Da autodidatta</p>
-      <h1>Sto imparando a costruire, <em>partendo dal fondo</em>.</h1>
-      <p class="lede">Ho iniziato dal web, ma la strada che mi interessa scende: verso il linguaggio C, verso il sistema operativo, verso l'hardware. Qui trovi i lavori a cui sto lavorando davvero, con i loro tempi veri.</p>
-      <p class="lede-en">This site is in Italian — but if you'd rather write to me in English, please do.</p>
-      <div class="actions">
-        <a class="btn" href="#in-corso">Cosa sto costruendo</a>
-        <a class="btn ghost" href="#chi-sono">Chi sono</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============ IN COSTRUZIONE ============ -->
-  <section id="in-corso">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">In costruzione</p>
-        <h2>Il lavoro in corso</h2>
-      </div>
-      <p class="section-intro reveal">Non ho un catalogo di progetti conclusi. Ho tre cantieri aperti che vanno tutti nella stessa direzione, e che porto avanti nei ritagli di tempo tra il lavoro e la famiglia. È il percorso che conta, più dell'arrivo.</p>
-
-      <article class="project reveal">
-        <div class="meta">
-          <span class="row"><b>Stato</b><span class="status active"><span class="blk"></span>In sviluppo</span></span>
-          <span class="row"><b>Linguaggio</b>C (C11), GCC</span>
-          <span class="row"><b>A che punto sono</b>Motore completo: parser, scene, oggetti, inventario, flag di stato, uscite condizionali e dialoghi funzionanti. Sette stanze giocabili, tre finali progettati. 14 test automatici verdi.</span>
-        </div>
-        <div>
-          <h3>Vault 1: First Contact</h3>
-          <p class="sub">Avventura testuale a parser</p>
-          <p>Un'avventura testuale in C, nello spirito dei libri-game e dei giochi da terminale MS-DOS con cui ho conosciuto i computer. Si gioca scrivendo: guarda, prendi, usa, parla. Il cuore non è il combattimento ma il mistero — un rifugio sotterraneo, una versione ufficiale della realtà, e qualcuno che bussa a una porta che non doveva aprirsi.</p>
-          <p>Tutto il contenuto vive in file di testo separati dal codice, così le stanze e i dialoghi si aggiungono senza ricompilare. L'input e l'output del terminale sono isolati in un modulo a parte, per tenere il nucleo del gioco portabile: l'obiettivo a lungo termine è arrivare a una versione grafica, e più avanti a una build homebrew per console.</p>
-          <p>Ci lavoro un'ora o due a settimana, senza scadenze. L'ambientazione verrà rivista da cima a fondo prima della pubblicazione.</p>
-          <div class="links">
-            <span class="link muted">Repository privata per ora</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="project reveal">
-        <div class="meta">
-          <span class="row"><b>Stato</b><span class="status active"><span class="blk"></span>In sviluppo</span></span>
-          <span class="row"><b>Linguaggio</b>C17 freestanding, Assembly x86 (NASM), target i686-elf</span>
-          <span class="row"><b>A che punto sono</b>Il kernel si avvia in QEMU: GDT minima, stack, diagnostica su terminale VGA e su porta seriale. Tabella delle interruzioni e primo gestore di eccezione scritti, ancora da collegare all'inizializzazione.</span>
-        </div>
-        <div>
-          <h3>Construction-OS</h3>
-          <p class="sub">Sistema operativo x86 a 32 bit, scritto da zero</p>
-          <p>Costruirne uno da zero è il modo più diretto che ho trovato per capire cosa succede sotto il codice che scrivo di solito: come si comunica con l'hardware, come si gestisce la memoria, come si disegna un'interfaccia quando non c'è nessuna libreria a farlo per te. Non punto a sostituire niente. Punto ad arrivare in fondo un sottosistema alla volta, scrivendo di ogni pezzo la versione più piccola che funziona prima di estenderla.</p>
-          <p>Oggi GRUB carica un kernel Multiboot che installa una GDT minima, ricarica i segmenti, prepara lo stack e passa il controllo al codice C. Da lì il kernel scrive la diagnostica sia sullo schermo sia sulla porta seriale, così posso leggere cosa succede anche quando il video non è d'aiuto. Il passo su cui sto lavorando adesso è la gestione delle eccezioni della CPU.</p>
-          <p>Il Makefile compila l'ELF con i warning al massimo, verifica che l'header Multiboot sia valido e genera una ISO avviabile in emulatore. Dopo le eccezioni vengono timer e tastiera, poi la memoria; più avanti una shell, un filesystem minimo e — se il percorso regge — un'interfaccia a finestre in stile fine anni Novanta. La roadmap indica la direzione, non una scadenza.</p>
-          <p>L'ispirazione diretta è III-Millennium OS di Alberto Sanfelice, un sistema x86 a 32 bit scritto interamente in C e Assembly, senza dipendenze esterne. Studiarlo è impegnativo — è il lavoro di chi sa già dove sta andando — ma è esattamente il tipo di riferimento che serve per capire come si risolvono certi problemi.</p>
-          <div class="links">
-            <a class="link" href="https://github.com/AndrewCult/construction-os" target="_blank" rel="noopener">La repository del mio progetto ↗</a>
-            <a class="link" href="https://github.com/511break-AS/Ante-Millennium-OS" target="_blank" rel="noopener">Millennium OS di Sanfelice ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project reveal">
-        <div class="meta">
-          <span class="row"><b>Stato</b><span class="status paused"><span class="blk"></span>In pausa</span></span>
-          <span class="row"><b>Ambito</b>Elettronica, meccanica, software applicato</span>
-          <span class="row"><b>A che punto sono</b>Accantonato per mancanza di tempo. Tornerà.</span>
-        </div>
-        <div>
-          <h3>Robotica</h3>
-          <p class="sub">Un robot assistente, un giorno</p>
-          <p>L'ultimo gradino della stessa discesa: portare avanti in parallelo le basi di elettronica e meccanica insieme allo sviluppo software, fino a costruire un prototipo di robot assistente. È un obiettivo lontano e ne sono consapevole.</p>
-          <p>Non conta l'effettiva realizzazione concreta, ma il percorso. L'ho messo in pausa perché il tempo è quello che è, e preferisco portare avanti bene una cosa per volta.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ REALIZZATI ============ -->
-  <section id="realizzati">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Realizzati</p>
-        <h2>Cose finite e consegnate</h2>
-      </div>
-      <p class="section-intro reveal">Tre lavori conclusi: uno di squadra, uno nato sul posto di lavoro, uno per un cliente vero. Diversi per contesto, ma tutti mi hanno insegnato più della somma delle loro righe di codice.</p>
-
-      <article class="project reveal">
-        <div class="meta">
-          <span class="row"><b>Stato</b><span class="status done"><span class="blk"></span>Consegnato · 2025</span></span>
-          <span class="row"><b>Stack</b>Next.js, TypeScript, TailwindCSS, API OpenAI</span>
-          <span class="row"><b>Il mio ruolo</b>Prompt engineering degli agenti, integrazione API, contributo alle macchine a stati, presentazione dei progressi</span>
-        </div>
-        <div>
-          <h3>Recipe Chatbot</h3>
-          <p class="sub">Progetto di squadra · Summer camp</p>
-          <p>Faccio parte da anni della community <a class="inline" href="https://tomorrowdevs.com/" target="_blank" rel="noopener">TomorrowDevs</a>, ed è lì che è nata l'occasione: un summer camp a squadre, con più team in gara e una lista di requisiti minimi da rispettare. Questo progetto è il risultato.</p>
-          <p>Un chatbot di cucina che non ti dà mai la ricetta. Un cameriere virtuale accoglie l'utente, propone tre chef a caso, e dopo un'attesa volutamente esasperante parte una chat in cui il cuoco risponde con ingredienti sbagliati e divagazioni assurde. È una satira dell'attesa telefonica travestita da app di ricette.</p>
-          <p>Sotto la comicità c'è il problema di design interessante: far funzionare un'esperienza costruita per frustrare, senza che l'utente se ne vada. L'architettura usa tre agenti distinti — il cameriere, il cuoco, e un terzo agente tecnico che restituisce solo JSON per estrarre dati strutturati dalle risposte in linguaggio naturale — governati da macchine a stati esplicite.</p>
-          <p>Eravamo in sei sulla carta, di fatto abbiamo lavorato in tre o quattro, e i ruoli iniziali si sono ridisegnati strada facendo. La parte che non si vede nei commit è quella che mi ha insegnato di più: le videocall di allineamento tra noi e il confronto con gli altri team del contest.</p>
-          <div class="links">
-            <a class="link" href="https://open-ai-project-psi.vercel.app/" target="_blank" rel="noopener">Provalo ↗</a>
-            <a class="link" href="https://github.com/AndrewCult/OpenAi_project" target="_blank" rel="noopener">Codice ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project reveal">
-        <div class="meta">
-          <span class="row"><b>Stato</b><span class="status done"><span class="blk"></span>Dal 2024, in uso quotidiano</span></span>
-          <span class="row"><b>Strumenti</b>Google Sheets, Apps Script, IMPORTRANGE</span>
-          <span class="row"><b>Il mio ruolo</b>Idea, progettazione, sviluppo e manutenzione</span>
-        </div>
-        <div>
-          <h3>Cruscotto partenze</h3>
-          <p class="sub">Automazione interna · Logistica</p>
-          <p>Nato da una domanda semplice che mi è stata fatta al lavoro: si possono unire dati che stanno su file diversi? La risposta ovvia sarebbe stata farlo a mano. Invece mi sono accorto che le estrazioni dal gestionale di magazzino esistevano già, generate per altri scopi, e che si potevano riusare come sorgente.</p>
-          <p>Il risultato è un foglio che incrocia il planning delle partenze con la collocazione delle ribalte, la quantità effettivamente preparata e lo spazio disponibile sul mezzo. Non si limita a mostrare i dati: segnala le eccedenze prima che diventino un problema in banchina.</p>
-          <p>La parte interessante è stata dividere i compiti. Apps Script genera il foglio del giorno e ci scrive dentro le formule; da quel momento in poi il foglio vive da solo e ricalcola in autonomia. Prima andava aggiornato a mano ogni settimana, con copia e incolla tra file diversi.</p>
-          <p>È in uso tutti i giorni, ha bisogno di poca manutenzione — e sono l'unico che sa metterci le mani. Questo è il motivo per cui, da allora, documento tutto quello che scrivo.</p>
-        </div>
-      </article>
-
-      <article class="project reveal">
-        <div class="meta">
-          <span class="row"><b>Stato</b><span class="status done"><span class="blk"></span>Online dal 2019</span></span>
-          <span class="row"><b>Stack</b>HTML, CSS, JavaScript, poi PHP</span>
-          <span class="row"><b>Il mio ruolo</b>Progettazione, sviluppo, manutenzione</span>
-        </div>
-        <div>
-          <h3>sp81coach.com</h3>
-          <p class="sub">Sito vetrina per un coach professionista</p>
-          <p>Il mio primo lavoro commissionato. Paolo, un ex collega diventato coach professionista, aveva bisogno di una vetrina che raccontasse il suo percorso di formazione e presentasse la sua proposta a possibili clienti — nello sport, nel lavoro, nella crescita personale.</p>
-          <p>Nato in HTML, CSS e JavaScript, è poi passato a PHP: non l'ho consegnato e dimenticato, l'ho fatto crescere. È online da anni e Paolo lo usa ancora.</p>
-          <p>Guardarlo oggi mi dà sensazioni contrastanti. Sono orgoglioso perché è stato il primo, e sono critico perché so di averlo fatto in fretta con metà delle conoscenze che ho adesso. Ma un sito che serve ancora il suo scopo dopo sette anni ha fatto il suo mestiere, e questo mi basta.</p>
-          <div class="links">
-            <a class="link" href="https://www.sp81coach.com/" target="_blank" rel="noopener">Visita il sito ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ CHI SONO ============ -->
-  <section id="chi-sono">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Chi sono</p>
-        <h2>Fuori dallo schermo</h2>
-      </div>
-
-      <div class="about reveal">
-        <div class="bio">
-          <p class="lead">I computer mi affascinano da quando ero bambino. È per questo che ho scelto di diplomarmi Ragioniere Programmatore, studiando informatica, Pascal e Visual Basic. Poi la vita ha preso un'altra direzione.</p>
-          <p>Le circostanze e il mutare delle priorità mi hanno portato verso la logistica: un mestiere che mi ha insegnato a organizzare, a confrontarmi con vincoli concreti e a lavorare con le persone. È ciò di cui mi occupo ancora oggi ed è diventata una parte importante del mio percorso. Nel frattempo l'interesse per ciò che avevo studiato non è scomparso: è maturato insieme a me.</p>
-          <p>La spinta decisiva è arrivata ascoltando <em>Storie di Developers</em>, il podcast di Simone Torrisi, e in particolare le puntate con Salvatore Sanfilippo e Matteo Collina. Due strade opposte — chi ha imparato da solo e chi è cresciuto dentro l'industria — che raccontavano la stessa cosa: non esiste un solo modo per entrare nel mondo dello sviluppo, e non è detto sia troppo tardi.</p>
-          <p>Ho ricominciato sul serio durante la quarantena, studiando da autodidatta HTML, CSS e JavaScript. Da lì è arrivato il primo lavoro commissionato, poi il linguaggio C — di cui ormai sono innamorato — e il desiderio di avvicinarmi sempre di più alla macchina. In fondo è la stessa curiosità che avevo da bambino, ma oggi ho gli strumenti per seguirla.</p>
-          <p>La cosa che so fare meglio non è scrivere codice: è imparare qualcosa e riuscire poi a spiegarla agli altri. Documento tutto ciò che faccio, non per disciplina astratta, ma perché raccontare come funziona una cosa è il modo in cui verifico di averla capita — e permette a qualcun altro di riprendere il lavoro da dove l'ho lasciato.</p>
-
-          <div class="facets">
-            <div class="facet"><b>Di giorno</b><span>Logistica. Il turno finisce, il resto comincia.</span></div>
-            <div class="facet"><b>A casa</b><span>La mia famiglia, il giardino, le cose che vanno curate ogni giorno.</span></div>
-            <div class="facet"><b>Ai fornelli</b><span>Cucino quando capita, senza pretese. Provo, sbaglio, riprovo — come con tutto il resto.</span></div>
-            <div class="facet"><b>Con la voce</b><span>Canto. E vorrei riprendere in mano la chitarra.</span></div>
-          </div>
-
-          <div class="skills">
-            <span>C</span>
-            <span>Linux · Manjaro</span>
-            <span>HTML · CSS</span>
-            <span>JavaScript</span>
-            <span>TypeScript</span>
-            <span>Next.js</span>
-            <span>PHP</span>
-            <span>Git</span>
-            <span>Neovim</span>
-            <span>Prompt engineering</span>
-          </div>
-          <p class="skills-note">Alle superiori: Pascal, Visual Basic. Tutto il resto è venuto dopo, da solo.</p>
-        </div>
-        <figure class="portrait">
-          <svg viewBox="0 0 320 400" fill="none" role="img" aria-labelledby="illu-t">
-            <title id="illu-t">Tre strati sovrapposti: una finestra di browser, un terminale, un microchip — la discesa dal web verso l'hardware</title>
-            <g stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round">
-              <g opacity=".42" stroke-width="1.6">
-                <rect x="60" y="34" width="200" height="86" rx="4"/>
-                <path d="M60 52 h200"/>
-                <circle cx="72" cy="43" r="2.2"/>
-                <circle cx="81" cy="43" r="2.2"/>
-                <circle cx="90" cy="43" r="2.2"/>
-                <path d="M76 68 h74M76 82 h108M76 96 h58"/>
+          <g fill="currentColor">
+            <g transform="translate(26,30)">
+              <rect x="-2.1" y="-12.2" width="4.2" height="4.6" rx="1" />
+              <rect x="-2.1" y="7.6" width="4.2" height="4.6" rx="1" />
+              <rect x="-12.2" y="-2.1" width="4.6" height="4.2" rx="1" />
+              <rect x="7.6" y="-2.1" width="4.6" height="4.2" rx="1" />
+              <g transform="rotate(45)">
+                <rect x="-2.1" y="-12.2" width="4.2" height="4.6" rx="1" />
+                <rect x="-2.1" y="7.6" width="4.2" height="4.6" rx="1" />
+                <rect x="-12.2" y="-2.1" width="4.6" height="4.2" rx="1" />
+                <rect x="7.6" y="-2.1" width="4.6" height="4.2" rx="1" />
               </g>
-              <g opacity=".3" stroke-width="1.4" stroke-dasharray="3 6"><path d="M160 120 v34"/></g>
-              <g opacity=".55" stroke-width="1.6"><path d="M155 148 l5 6 5-6"/></g>
-              <g opacity=".72" stroke-width="1.8">
-                <rect x="60" y="166" width="200" height="86" rx="4"/>
-                <path d="M76 190 h10M92 190 h44"/>
-                <path d="M76 208 h10M92 208 h64"/>
-                <path d="M76 226 h10"/>
-              </g>
-              <rect class="cursor" x="92" y="220" width="9" height="12" fill="var(--accent)" stroke="none"/>
-              <g opacity=".3" stroke-width="1.4" stroke-dasharray="3 6"><path d="M160 252 v34"/></g>
-              <g opacity=".55" stroke-width="1.6"><path d="M155 280 l5 6 5-6"/></g>
-              <g stroke-width="2.1">
-                <rect x="106" y="298" width="108" height="72" rx="4"/>
-                <rect x="130" y="322" width="60" height="24" rx="2" stroke-width="1.7"/>
-                <path d="M106 312 h-22M106 328 h-30M106 344 h-22M106 358 h-34"/>
-                <path d="M214 312 h22M214 328 h30M214 344 h22M214 358 h34"/>
-                <g stroke-width="1.4" opacity=".6">
-                  <path d="M76 328 v22 h-14"/>
-                  <path d="M244 328 v-20 h16"/>
-                  <path d="M248 358 h18 v-26"/>
-                </g>
-              </g>
-              <circle cx="118" cy="310" r="2.4" fill="var(--accent)" stroke="none"/>
+              <circle
+                r="8.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3.4"
+              />
+              <circle r="2.6" fill="var(--bg)" />
             </g>
-          </svg>
-          <figcaption>Dal browser al terminale al silicio</figcaption>
-        </figure>
+            <g transform="translate(40,18.5)">
+              <rect x="-1.5" y="-7.6" width="3" height="3.2" rx=".8" />
+              <rect x="-1.5" y="4.4" width="3" height="3.2" rx=".8" />
+              <rect x="-7.6" y="-1.5" width="3.2" height="3" rx=".8" />
+              <rect x="4.4" y="-1.5" width="3.2" height="3" rx=".8" />
+              <g transform="rotate(45)">
+                <rect x="-1.5" y="-7.6" width="3" height="3.2" rx=".8" />
+                <rect x="-1.5" y="4.4" width="3" height="3.2" rx=".8" />
+                <rect x="-7.6" y="-1.5" width="3.2" height="3" rx=".8" />
+                <rect x="4.4" y="-1.5" width="3.2" height="3" rx=".8" />
+              </g>
+              <circle
+                r="5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <circle r="1.5" fill="var(--bg)" />
+            </g>
+          </g>
+        </svg>
+        <span class="wordmark">Andrea Cultraro</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a href="#in-corso">In corso</a>
+        <a href="#realizzati">Realizzati</a>
+        <a href="#chi-sono">Chi sono</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+      <span class="place">2026</span>
+    </aside>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <header class="hero">
+        <div class="wrap hero-inner">
+          <p class="eyebrow">Sviluppo · Da autodidatta</p>
+          <h1>Sto imparando a costruire, <em>partendo dal fondo</em>.</h1>
+          <p class="lede">
+            Ho cominciato dal web. Oggi, quando premo un tasto, mi interessa
+            capire tutto quello che succede prima che la lettera compaia sullo
+            schermo. Lavoro nella logistica, frequento il corso AI Cybersecurity
+            Specialist all'ITS Academy Olivetti e, nel tempo che resta, scrivo
+            codice in C. Qui racconto i progetti a cui lavoro e quello che mi
+            insegnano.
+          </p>
+          <p class="lede-en">
+            This site is in Italian — but if you'd rather write to me in
+            English, please do.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#in-corso">Cosa sto costruendo</a>
+            <a class="btn ghost" href="#chi-sono">Chi sono</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============ IN COSTRUZIONE ============ -->
+      <section id="in-corso">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">In costruzione</p>
+            <h2>Il lavoro in corso</h2>
+          </div>
+          <p class="section-intro reveal">
+            Non ho un catalogo di progetti conclusi. Ho tre cantieri aperti che
+            vanno tutti nella stessa direzione, e che porto avanti nei ritagli
+            di tempo tra il lavoro e la famiglia. È il percorso che conta, più
+            dell'arrivo.
+          </p>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row"
+                ><b>Stato</b
+                ><span class="status active"
+                  ><span class="blk"></span>In sviluppo</span
+                ></span
+              >
+              <span class="row"><b>Linguaggio</b>C (C11), GCC</span>
+              <span class="row"
+                ><b>A che punto sono</b>Motore completo: parser, scene, oggetti,
+                inventario, flag di stato, uscite condizionali e dialoghi
+                funzionanti. Sette stanze giocabili, tre finali progettati. 14
+                test automatici verdi.</span
+              >
+            </div>
+            <div>
+              <h3>Vault 1: First Contact</h3>
+              <p class="sub">Avventura testuale a parser</p>
+              <p>
+                Un'avventura testuale in C, nello spirito dei libri-game e dei
+                giochi da terminale MS-DOS con cui ho conosciuto i computer. Si
+                gioca scrivendo: guarda, prendi, usa, parla. Il cuore non è il
+                combattimento ma il mistero — un rifugio sotterraneo, una
+                versione ufficiale della realtà, e qualcuno che bussa a una
+                porta che non doveva aprirsi.
+              </p>
+              <p>
+                Tutto il contenuto vive in file di testo separati dal codice,
+                così le stanze e i dialoghi si aggiungono senza ricompilare.
+                L'input e l'output del terminale sono isolati in un modulo a
+                parte, per tenere il nucleo del gioco portabile: l'obiettivo a
+                lungo termine è arrivare a una versione grafica, e più avanti a
+                una build homebrew per console.
+              </p>
+              <p>
+                Ci lavoro un'ora o due a settimana, senza scadenze.
+                L'ambientazione verrà rivista da cima a fondo prima della
+                pubblicazione.
+              </p>
+              <div class="links">
+                <span class="link muted">Repository privata per ora</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row"
+                ><b>Stato</b
+                ><span class="status active"
+                  ><span class="blk"></span>In sviluppo</span
+                ></span
+              >
+              <span class="row"
+                ><b>Linguaggio</b>C17 freestanding, Assembly x86 (NASM), target
+                i686-elf</span
+              >
+              <span class="row"
+                ><b>A che punto sono</b>Il kernel si avvia in QEMU: GDT minima,
+                stack, diagnostica su terminale VGA e su porta seriale. Tabella
+                delle interruzioni e primo gestore di eccezione scritti, ancora
+                da collegare all'inizializzazione.</span
+              >
+            </div>
+            <div>
+              <h3>Construction-OS</h3>
+              <p class="sub">Sistema operativo x86 a 32 bit, scritto da zero</p>
+              <p>
+                Costruirne uno da zero è il modo più diretto che ho trovato per
+                capire cosa succede sotto il codice che scrivo di solito: come
+                si comunica con l'hardware, come si gestisce la memoria, come si
+                disegna un'interfaccia quando non c'è nessuna libreria a farlo
+                per te. Non punto a sostituire niente. Punto ad arrivare in
+                fondo un sottosistema alla volta, scrivendo di ogni pezzo la
+                versione più piccola che funziona prima di estenderla.
+              </p>
+              <p>
+                Oggi GRUB carica un kernel Multiboot che installa una GDT
+                minima, ricarica i segmenti, prepara lo stack e passa il
+                controllo al codice C. Da lì il kernel scrive la diagnostica sia
+                sullo schermo sia sulla porta seriale, così posso leggere cosa
+                succede anche quando il video non è d'aiuto. Il passo su cui sto
+                lavorando adesso è la gestione delle eccezioni della CPU.
+              </p>
+              <p>
+                Il Makefile compila l'ELF con i warning al massimo, verifica che
+                l'header Multiboot sia valido e genera una ISO avviabile in
+                emulatore. Dopo le eccezioni vengono timer e tastiera, poi la
+                memoria; più avanti una shell, un filesystem minimo e — se il
+                percorso regge — un'interfaccia a finestre in stile fine anni
+                Novanta. La roadmap indica la direzione, non una scadenza.
+              </p>
+              <p>
+                L'ispirazione diretta è III-Millennium OS di Alberto Sanfelice,
+                un sistema x86 a 32 bit scritto interamente in C e Assembly,
+                senza dipendenze esterne. Studiarlo è impegnativo — è il lavoro
+                di chi sa già dove sta andando — ma è esattamente il tipo di
+                riferimento che serve per capire come si risolvono certi
+                problemi.
+              </p>
+              <div class="links">
+                <a
+                  class="link"
+                  href="https://github.com/AndrewCult/construction-os"
+                  target="_blank"
+                  rel="noopener"
+                  >La repository del mio progetto ↗</a
+                >
+                <a
+                  class="link"
+                  href="https://github.com/511break-AS/Ante-Millennium-OS"
+                  target="_blank"
+                  rel="noopener"
+                  >Millennium OS di Sanfelice ↗</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row"
+                ><b>Stato</b
+                ><span class="status paused"
+                  ><span class="blk"></span>In pausa</span
+                ></span
+              >
+              <span class="row"
+                ><b>Ambito</b>Elettronica, meccanica, software applicato</span
+              >
+              <span class="row"
+                ><b>A che punto sono</b>Accantonato per mancanza di tempo.
+                Tornerà.</span
+              >
+            </div>
+            <div>
+              <h3>Robotica</h3>
+              <p class="sub">Un robot assistente, un giorno</p>
+              <p>
+                L'ultimo gradino della stessa discesa: portare avanti in
+                parallelo le basi di elettronica e meccanica insieme allo
+                sviluppo software, fino a costruire un prototipo di robot
+                assistente. È un obiettivo lontano e ne sono consapevole.
+              </p>
+              <p>
+                Non conta l'effettiva realizzazione concreta, ma il percorso.
+                L'ho messo in pausa perché il tempo è quello che è, e preferisco
+                portare avanti bene una cosa per volta.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ REALIZZATI ============ -->
+      <section id="realizzati">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Realizzati</p>
+            <h2>Cose finite e consegnate</h2>
+          </div>
+          <p class="section-intro reveal">
+            Tre lavori conclusi: uno di squadra, uno nato sul posto di lavoro,
+            uno per un cliente vero. Diversi per contesto, ma tutti mi hanno
+            insegnato più della somma delle loro righe di codice.
+          </p>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row"
+                ><b>Stato</b
+                ><span class="status done"
+                  ><span class="blk"></span>Consegnato · 2025</span
+                ></span
+              >
+              <span class="row"
+                ><b>Stack</b>Next.js, TypeScript, TailwindCSS, API OpenAI</span
+              >
+              <span class="row"
+                ><b>Il mio ruolo</b>Prompt engineering degli agenti,
+                integrazione API, contributo alle macchine a stati,
+                presentazione dei progressi</span
+              >
+            </div>
+            <div>
+              <h3>Recipe Chatbot</h3>
+              <p class="sub">Progetto di squadra · Summer camp</p>
+              <p>
+                Faccio parte da anni della community
+                <a
+                  class="inline"
+                  href="https://tomorrowdevs.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >TomorrowDevs</a
+                >, ed è lì che è nata l'occasione: un summer camp a squadre, con
+                più team in gara e una lista di requisiti minimi da rispettare.
+                Questo progetto è il risultato.
+              </p>
+              <p>
+                Un chatbot di cucina che non ti dà mai la ricetta. Un cameriere
+                virtuale accoglie l'utente, propone tre chef a caso, e dopo
+                un'attesa volutamente esasperante parte una chat in cui il cuoco
+                risponde con ingredienti sbagliati e divagazioni assurde. È una
+                satira dell'attesa telefonica travestita da app di ricette.
+              </p>
+              <p>
+                Sotto la comicità c'è il problema di design interessante: far
+                funzionare un'esperienza costruita per frustrare, senza che
+                l'utente se ne vada. L'architettura usa tre agenti distinti — il
+                cameriere, il cuoco, e un terzo agente tecnico che restituisce
+                solo JSON per estrarre dati strutturati dalle risposte in
+                linguaggio naturale — governati da macchine a stati esplicite.
+              </p>
+              <p>
+                Eravamo in sei sulla carta, di fatto abbiamo lavorato in tre o
+                quattro, e i ruoli iniziali si sono ridisegnati strada facendo.
+                La parte che non si vede nei commit è quella che mi ha insegnato
+                di più: le videocall di allineamento tra noi e il confronto con
+                gli altri team del contest.
+              </p>
+              <div class="links">
+                <a
+                  class="link"
+                  href="https://open-ai-project-psi.vercel.app/"
+                  target="_blank"
+                  rel="noopener"
+                  >Provalo ↗</a
+                >
+                <a
+                  class="link"
+                  href="https://github.com/AndrewCult/OpenAi_project"
+                  target="_blank"
+                  rel="noopener"
+                  >Codice ↗</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row"
+                ><b>Stato</b
+                ><span class="status done"
+                  ><span class="blk"></span>Dal 2024, in uso quotidiano</span
+                ></span
+              >
+              <span class="row"
+                ><b>Strumenti</b>Google Sheets, Apps Script, IMPORTRANGE</span
+              >
+              <span class="row"
+                ><b>Il mio ruolo</b>Idea, progettazione, sviluppo e
+                manutenzione</span
+              >
+            </div>
+            <div>
+              <h3>Cruscotto partenze</h3>
+              <p class="sub">Automazione interna · Logistica</p>
+              <p>
+                Nato da una domanda semplice che mi è stata fatta al lavoro: si
+                possono unire dati che stanno su file diversi? La risposta ovvia
+                sarebbe stata farlo a mano. Invece mi sono accorto che le
+                estrazioni dal gestionale di magazzino esistevano già, generate
+                per altri scopi, e che si potevano riusare come sorgente.
+              </p>
+              <p>
+                Il risultato è un foglio che incrocia il planning delle partenze
+                con la collocazione delle ribalte, la quantità effettivamente
+                preparata e lo spazio disponibile sul mezzo. Non si limita a
+                mostrare i dati: segnala le eccedenze prima che diventino un
+                problema in banchina.
+              </p>
+              <p>
+                La parte interessante è stata dividere i compiti. Apps Script
+                genera il foglio del giorno e ci scrive dentro le formule; da
+                quel momento in poi il foglio vive da solo e ricalcola in
+                autonomia. Prima andava aggiornato a mano ogni settimana, con
+                copia e incolla tra file diversi.
+              </p>
+              <p>
+                È in uso tutti i giorni, ha bisogno di poca manutenzione — e
+                sono l'unico che sa metterci le mani. Questo è il motivo per
+                cui, da allora, documento tutto quello che scrivo.
+              </p>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="meta">
+              <span class="row"
+                ><b>Stato</b
+                ><span class="status done"
+                  ><span class="blk"></span>Online dal 2019</span
+                ></span
+              >
+              <span class="row"
+                ><b>Stack</b>HTML, CSS, JavaScript, poi PHP</span
+              >
+              <span class="row"
+                ><b>Il mio ruolo</b>Progettazione, sviluppo, manutenzione</span
+              >
+            </div>
+            <div>
+              <h3>sp81coach.com</h3>
+              <p class="sub">Sito vetrina per un coach professionista</p>
+              <p>
+                Il mio primo lavoro commissionato. Paolo, un ex collega
+                diventato coach professionista, aveva bisogno di una vetrina che
+                raccontasse il suo percorso di formazione e presentasse la sua
+                proposta a possibili clienti — nello sport, nel lavoro, nella
+                crescita personale.
+              </p>
+              <p>
+                Nato in HTML, CSS e JavaScript, è poi passato a PHP: non l'ho
+                consegnato e dimenticato, l'ho fatto crescere. È online da anni
+                e Paolo lo usa ancora.
+              </p>
+              <p>
+                Guardarlo oggi mi dà sensazioni contrastanti. Sono orgoglioso
+                perché è stato il primo, e sono critico perché so di averlo
+                fatto in fretta con metà delle conoscenze che ho adesso. Ma un
+                sito che serve ancora il suo scopo dopo sette anni ha fatto il
+                suo mestiere, e questo mi basta.
+              </p>
+              <div class="links">
+                <a
+                  class="link"
+                  href="https://www.sp81coach.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visita il sito ↗</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CHI SONO ============ -->
+      <section id="chi-sono">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Chi sono</p>
+            <h2>Fuori dallo schermo</h2>
+          </div>
+
+          <div class="about reveal">
+            <div class="bio">
+              <p class="lead">
+                I computer mi affascinano da quando ero bambino. È per questo
+                che ho scelto di diplomarmi Ragioniere Programmatore, studiando
+                informatica, Pascal e Visual Basic. Poi la vita ha preso
+                un'altra direzione.
+              </p>
+              <p>
+                Le circostanze e il mutare delle priorità mi hanno portato verso
+                la logistica: un mestiere che mi ha insegnato a organizzare, a
+                confrontarmi con vincoli concreti e a lavorare con le persone. È
+                ciò di cui mi occupo ancora oggi ed è diventata una parte
+                importante del mio percorso. Nel frattempo l'interesse per ciò
+                che avevo studiato non è scomparso: è maturato insieme a me.
+              </p>
+              <p>
+                La spinta decisiva è arrivata ascoltando
+                <em>Storie di Developers</em>, il podcast di Simone Torrisi, e
+                in particolare le puntate con Salvatore Sanfilippo e Matteo
+                Collina. Due strade opposte — chi ha imparato da solo e chi è
+                cresciuto dentro l'industria — che raccontavano la stessa cosa:
+                non esiste un solo modo per entrare nel mondo dello sviluppo, e
+                non è detto sia troppo tardi.
+              </p>
+              <p>
+                Ho ricominciato sul serio durante la quarantena, studiando da
+                autodidatta HTML, CSS e JavaScript. Da lì è arrivato il primo
+                lavoro commissionato, poi il linguaggio C — di cui ormai sono
+                innamorato — e il desiderio di avvicinarmi sempre di più alla
+                macchina. In fondo è la stessa curiosità che avevo da bambino,
+                ma oggi ho gli strumenti per seguirla.
+              </p>
+              <p>
+                La cosa che so fare meglio non è scrivere codice: è imparare
+                qualcosa e riuscire poi a spiegarla agli altri. Documento tutto
+                ciò che faccio, non per disciplina astratta, ma perché
+                raccontare come funziona una cosa è il modo in cui verifico di
+                averla capita — e permette a qualcun altro di riprendere il
+                lavoro da dove l'ho lasciato.
+              </p>
+
+              <div class="facets">
+                <div class="facet">
+                  <b>Di giorno</b
+                  ><span>Logistica. Il turno finisce, il resto comincia.</span>
+                </div>
+                <div class="facet">
+                  <b>A casa</b
+                  ><span
+                    >La mia famiglia, il giardino, le cose che vanno curate ogni
+                    giorno.</span
+                  >
+                </div>
+                <div class="facet">
+                  <b>Ai fornelli</b
+                  ><span
+                    >Cucino quando capita, senza pretese. Provo, sbaglio,
+                    riprovo — come con tutto il resto.</span
+                  >
+                </div>
+                <div class="facet">
+                  <b>Con la voce</b
+                  ><span>Canto. E vorrei riprendere in mano la chitarra.</span>
+                </div>
+              </div>
+
+              <div class="skills">
+                <span>C</span>
+                <span>Linux · Manjaro</span>
+                <span>HTML · CSS</span>
+                <span>JavaScript</span>
+                <span>TypeScript</span>
+                <span>Next.js</span>
+                <span>PHP</span>
+                <span>Git</span>
+                <span>Neovim</span>
+                <span>Prompt engineering</span>
+              </div>
+              <p class="skills-note">
+                Alle superiori: Pascal, Visual Basic. Tutto il resto è venuto
+                dopo, da solo.
+              </p>
+            </div>
+            <figure class="portrait">
+              <svg
+                viewBox="0 0 320 400"
+                fill="none"
+                role="img"
+                aria-labelledby="illu-t"
+              >
+                <title id="illu-t">
+                  Tre strati sovrapposti: una finestra di browser, un terminale,
+                  un microchip — la discesa dal web verso l'hardware
+                </title>
+                <g
+                  stroke="var(--accent)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <g opacity=".42" stroke-width="1.6">
+                    <rect x="60" y="34" width="200" height="86" rx="4" />
+                    <path d="M60 52 h200" />
+                    <circle cx="72" cy="43" r="2.2" />
+                    <circle cx="81" cy="43" r="2.2" />
+                    <circle cx="90" cy="43" r="2.2" />
+                    <path d="M76 68 h74M76 82 h108M76 96 h58" />
+                  </g>
+                  <g opacity=".3" stroke-width="1.4" stroke-dasharray="3 6">
+                    <path d="M160 120 v34" />
+                  </g>
+                  <g opacity=".55" stroke-width="1.6">
+                    <path d="M155 148 l5 6 5-6" />
+                  </g>
+                  <g opacity=".72" stroke-width="1.8">
+                    <rect x="60" y="166" width="200" height="86" rx="4" />
+                    <path d="M76 190 h10M92 190 h44" />
+                    <path d="M76 208 h10M92 208 h64" />
+                    <path d="M76 226 h10" />
+                  </g>
+                  <rect
+                    class="cursor"
+                    x="92"
+                    y="220"
+                    width="9"
+                    height="12"
+                    fill="var(--accent)"
+                    stroke="none"
+                  />
+                  <g opacity=".3" stroke-width="1.4" stroke-dasharray="3 6">
+                    <path d="M160 252 v34" />
+                  </g>
+                  <g opacity=".55" stroke-width="1.6">
+                    <path d="M155 280 l5 6 5-6" />
+                  </g>
+                  <g stroke-width="2.1">
+                    <rect x="106" y="298" width="108" height="72" rx="4" />
+                    <rect
+                      x="130"
+                      y="322"
+                      width="60"
+                      height="24"
+                      rx="2"
+                      stroke-width="1.7"
+                    />
+                    <path
+                      d="M106 312 h-22M106 328 h-30M106 344 h-22M106 358 h-34"
+                    />
+                    <path
+                      d="M214 312 h22M214 328 h30M214 344 h22M214 358 h34"
+                    />
+                    <g stroke-width="1.4" opacity=".6">
+                      <path d="M76 328 v22 h-14" />
+                      <path d="M244 328 v-20 h16" />
+                      <path d="M248 358 h18 v-26" />
+                    </g>
+                  </g>
+                  <circle
+                    cx="118"
+                    cy="310"
+                    r="2.4"
+                    fill="var(--accent)"
+                    stroke="none"
+                  />
+                </g>
+              </svg>
+              <figcaption>Dal browser al terminale al silicio</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTATTI ============ -->
+      <section id="contatti" class="contact">
+        <div class="wrap reveal">
+          <p class="eyebrow">Contatti</p>
+          <h2>Scrivimi.</h2>
+          <p>
+            Il mio obiettivo è farne il mio mestiere. Qui sopra non troverai un
+            elenco di ruoli ricoperti, ma i progetti che sto portando avanti:
+            raccontano come imparo e come lavoro meglio di quanto farebbe un
+            curriculum.
+          </p>
+          <p>
+            Mi interessano le occasioni per imparare qualcosa che non so ancora
+            fare, i progetti da portare avanti insieme, e il confronto con chi
+            ha voglia di spiegare e di ascoltare. Se qualcosa qui ti ha
+            incuriosito, fammelo sapere.
+          </p>
+          <a class="email" href="mailto:cultraro.andrea@gmail.com"
+            >cultraro.andrea@gmail.com</a
+          >
+          <div class="socials">
+            <a
+              href="https://github.com/AndrewCult"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+            <a
+              href="https://www.linkedin.com/in/andrea-cultraro-089929120/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Andrea Cultraro · cultraroandrea.com</span>
+        <span>© 2026</span>
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- ============ CONTATTI ============ -->
-  <section id="contatti" class="contact">
-    <div class="wrap reveal">
-      <p class="eyebrow">Contatti</p>
-      <h2>Scrivimi.</h2>
-      <p>Il mio obiettivo è farne il mio mestiere. Qui sopra non troverai un elenco di ruoli ricoperti, ma i progetti che sto portando avanti: raccontano come imparo e come lavoro meglio di quanto farebbe un curriculum.</p>
-      <p>Mi interessano le occasioni per imparare qualcosa che non so ancora fare, i progetti da portare avanti insieme, e il confronto con chi ha voglia di spiegare e di ascoltare. Se qualcosa qui ti ha incuriosito, fammelo sapere.</p>
-      <a class="email" href="mailto:cultraro.andrea@gmail.com">cultraro.andrea@gmail.com</a>
-      <div class="socials">
-        <a href="https://github.com/AndrewCult" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/andrea-cultraro-089929120/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Andrea Cultraro · cultraroandrea.com</span>
-    <span>© 2026</span>
-  </div>
-</footer>
-
-<script src="assets/main.js" defer></script>
-
-</body>
+    <script src="assets/main.js" defer></script>
+  </body>
 </html>
