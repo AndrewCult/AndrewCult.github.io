@@ -186,14 +186,14 @@
                 ></span
               >
               <span class="row"
-                ><b>Linguaggio</b>C17 freestanding, Assembly x86 (NASM), target
-                i686-elf</span
+                ><b>Linguaggio</b>C17 freestanding, Assembly x86 (NASM), GCC,
+                GRUB, QEMU</span
               >
               <span class="row"
-                ><b>A che punto sono</b>Il kernel si avvia in QEMU: GDT minima,
-                stack, diagnostica su terminale VGA e su porta seriale. Tabella
-                delle interruzioni e primo gestore di eccezione scritti, ancora
-                da collegare all'inizializzazione.</span
+                ><b>A che punto sono</b>Il kernel si avvia in QEMU, gestisce le
+                eccezioni della CPU e gli interrupt del timer e della tastiera
+                PS/2. Posso scrivere sullo schermo, correggere il testo e andare
+                a capo.</span
               >
             </div>
             <div>
@@ -209,20 +209,39 @@
                 versione più piccola che funziona prima di estenderla.
               </p>
               <p>
-                Oggi GRUB carica un kernel Multiboot che installa una GDT
-                minima, ricarica i segmenti, prepara lo stack e passa il
-                controllo al codice C. Da lì il kernel scrive la diagnostica sia
-                sullo schermo sia sulla porta seriale, così posso leggere cosa
-                succede anche quando il video non è d'aiuto. Il passo su cui sto
-                lavorando adesso è la gestione delle eccezioni della CPU.
+                La prima volta che ho scritto del progetto qui, il kernel sapeva
+                già mandare messaggi allo schermo e alla porta seriale. Adesso
+                posso scrivere anch'io.
               </p>
               <p>
-                Il Makefile compila l'ELF con i warning al massimo, verifica che
-                l'header Multiboot sia valido e genera una ISO avviabile in
-                emulatore. Dopo le eccezioni vengono timer e tastiera, poi la
-                memoria; più avanti una shell, un filesystem minimo e — se il
-                percorso regge — un'interfaccia a finestre in stile fine anni
-                Novanta. La roadmap indica la direzione, non una scadenza.
+                Per capire quanto lavoro ci sia dietro una singola lettera,
+                basta il tasto «è» della tastiera italiana. Se lo premo da solo
+                ottengo è. Con Shift diventa é, con AltGr ottengo una parentesi
+                quadra e con entrambi una graffa. Il tasto è sempre lo stesso. È
+                il kernel che deve ricordare quali altri tasti sto tenendo
+                premuti e decidere che cosa mostrare.
+              </p>
+              <p>
+                Ho separato il lavoro in tre passaggi. Quando arriva un
+                interrupt dalla tastiera, il gestore mette il byte ricevuto in
+                coda. Il ciclo principale ricostruisce quale tasto ho premuto o
+                rilasciato. Solo a quel punto il codice che conosce la
+                disposizione italiana dei tasti può scegliere il carattere da
+                scrivere a schermo.
+              </p>
+              <p>
+                A ogni modifica inviata su GitHub, un test automatico avvia il
+                kernel in QEMU e controlla dalla porta seriale che il timer
+                continui a funzionare dopo l'avvio. La tastiera la provo ancora
+                a mano.
+              </p>
+
+              <p>
+                Il prossimo capitolo che ho in programma è la gestione della
+                memoria fisica e virtuale. Più avanti vorrei arrivare a una
+                shell, a un piccolo filesystem e, se il percorso regge, a
+                un'interfaccia a finestre nello stile dei computer con cui sono
+                cresciuto.
               </p>
               <p>
                 L'ispirazione diretta è III-Millennium OS di Alberto Sanfelice,
