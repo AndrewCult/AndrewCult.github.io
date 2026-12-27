@@ -226,24 +226,33 @@
 
               <figure class="project-screenshot">
                 <a
-                  href="images/construction-os-keyboard.png"
+                  href="assets/construction-os-demo.gif"
                   target="_blank"
                   rel="noopener"
                 >
-                  <img
-                    src="images/construction-os-keyboard.png"
-                    alt="Construction-OS in esecuzione su QEMU durante
-               una prova di digitazione con la tastiera italiana"
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source
+                      media="(prefers-reduced-motion: reduce)"
+                      srcset="images/construction-os-demo.png"
+                    />
+
+                    <img
+                      src="assets/construction-os-demo.gif"
+                      alt="Construction-OS in esecuzione su QEMU.
+             Digitazione della frase Adesso posso scrivere anch'io
+             e dei caratteri è, é, [ e { con layout italiano."
+                      loading="lazy"
+                      width="720"
+                      height="400"
+                    />
+                  </picture>
                 </a>
 
                 <figcaption>
-                  Construction-OS in esecuzione su QEMU. Prime prove di input da
-                  tastiera con layout italiano.
+                  Construction-OS in esecuzione su QEMU. Un solo tasto, quattro
+                  caratteri diversi.
                 </figcaption>
               </figure>
-
               <p>
                 Ho separato il lavoro in tre passaggi. Quando arriva un
                 interrupt dalla tastiera, il gestore mette il byte ricevuto in

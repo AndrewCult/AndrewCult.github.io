@@ -241,7 +241,6 @@ section {
   padding: 40px 0;
   border-top: 1px solid var(--line);
   position: relative;
-  transition: padding-left 0.35s ease;
 }
 .project:last-of-type {
   border-bottom: 1px solid var(--line);
@@ -259,9 +258,7 @@ section {
 .project:hover::before {
   width: 100%;
 }
-.project:hover {
-  padding-left: 14px;
-}
+
 .project h3 {
   font-family: var(--display);
   font-weight: 420;
@@ -279,9 +276,10 @@ section {
 }
 .project .meta {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
+  line-height: 1.65;
   color: var(--muted);
-  letter-spacing: 0.09em;
+  letter-spacing: 0.06em;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -443,6 +441,9 @@ section {
 }
 
 .project .project-screenshot img {
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: top left;
   display: block;
   width: 100%;
   height: auto;
